@@ -494,8 +494,8 @@ function openAppLink() {
   const a = $('#open-app');
   const payload = state === 'done' && store.result ? encode(sharedChain()) : chain ? raw : '';
   a.href = 'hanbut://daily' + (payload ? '?r=' + payload : '');
-  // The app opens only today's board from a link, so another day's page does not offer it.
-  a.hidden = state === 'play' || state === 'loading' || day !== today;
+  // The app opens today's board or an earlier day (in 지난 한붓) from a link, but not a day ahead.
+  a.hidden = state === 'play' || state === 'loading' || day > today;
 }
 
 // ---------- sending and the app ----------
